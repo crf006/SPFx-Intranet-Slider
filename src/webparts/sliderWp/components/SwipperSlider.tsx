@@ -9,29 +9,30 @@ import "bootstrap/dist/css/bootstrap.css";
 import "bootstrap/dist/js/bootstrap.js";
 import * as $ from 'jquery';
 
+import '../assets/css/stylesBannerSlider.css';
+
 SwiperCore.use([Navigation,Pagination]);
 
 
 export const SwipperSlider = (): JSX.Element => {
   return (
-    <>
+    <div id="bannerWP">
     ${$.fn.jquery}
     <Swiper
       navigation={true}
       spaceBetween={50}
-      slidesPerView={"auto"}
+      slidesPerView={"auto"}      
+      loop={true}
       pagination={{
         clickable: true,
       }}
       onSlideChange={() => console.log('slide change')}
       onSwiper={(swiper) => console.log(swiper)}
     >
-      <SwiperSlide><img src="https://www.metropol.gov.co/Banner/amva-banner-catastro-2023.jpg" className="img-fluid"/></SwiperSlide>
-      <SwiperSlide><img src="https://www.metropol.gov.co/Banner/banner-home-convocatorias-2023.jpg" className="img-fluid"/></SwiperSlide>
-      <SwiperSlide><img src="https://www.metropol.gov.co/Banner/amva-banner-catastro-2023.jpg" className="img-fluid"/></SwiperSlide>
-      <SwiperSlide>Slide 4</SwiperSlide>
-      
+      <SwiperSlide><img src="https://www.metropol.gov.co/Banner/Reconocimiento-empresarial-de-sostenibilidad-Fun.-Con-Vida---Banner-5-Empresas-seleccionadasV2.jpg" className="img-fluid"/></SwiperSlide>
+      <SwiperSlide><img src="https://www.metropol.gov.co/Banner/banner-mesa-reciclaje-2023.jpg" className="img-fluid"/></SwiperSlide>
+      <SwiperSlide><img src="https://www.metropol.gov.co/Banner/amva-banner-rendicion-2023.jpg" className="img-fluid"/></SwiperSlide>               
     </Swiper>
-    </>
+    </div>
   );
 };
