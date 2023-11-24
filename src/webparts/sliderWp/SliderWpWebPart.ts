@@ -12,7 +12,7 @@ import * as strings from 'SliderWpWebPartStrings';
 import SliderWp from './components/SliderWp';
 import { ISliderWpProps } from './components/ISliderWpProps';
 import * as jQuery from 'jquery';
-//import { sp } from "@pnp/sp";
+import { getSP } from './pnpjsConfig';
 
 export interface ISliderWpWebPartProps {
   description: string;
@@ -47,9 +47,7 @@ export default class SliderWpWebPart extends BaseClientSideWebPart<ISliderWpWebP
     this.changeHeaderPage();
     return this._getEnvironmentMessage().then(message => {
       this._environmentMessage = message;
-      /*sp.setup({  
-        spfxContext: this.context
-      });   */
+      getSP(this.context);
       jQuery("#workbenchPageContent").prop("style", "max-width: none");
       jQuery(".SPCanvas-canvas").prop("style", "max-width: none");
       jQuery(".CanvasZone").prop("style", "max-width: none");   
