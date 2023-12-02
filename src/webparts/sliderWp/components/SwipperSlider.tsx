@@ -28,8 +28,7 @@ export const SwipperSlider = (): JSX.Element => {
       data: []
     };
     try {
-      let result: [] = await sp.web.lists.getByTitle(`${listName}`).items.select(fields).filter(`${query}`).orderBy("Orden", true)();
-      console.log("Result: ", result);
+      const result: [] = await sp.web.lists.getByTitle(`${listName}`).items.select(fields).filter(`${query}`).orderBy("Orden", true)();      
       if (result.length > 0) {
         dataResult.success = true;
         dataResult.errorMessage = '';
@@ -49,7 +48,7 @@ export const SwipperSlider = (): JSX.Element => {
     }
   };
   async function getItemsBanner() {
-    var response = await getFieldsDataList("id,FileRef", "SliderHome", "");
+    const response = await getFieldsDataList("id,FileRef", "SliderHome", "");
     if (response.success) {
       console.log("response.data: ", response.data);
       setItemsBanner(response.data);
@@ -58,10 +57,8 @@ export const SwipperSlider = (): JSX.Element => {
       });*/
     }
   }
-  async function loadStartupItems() {
-    //const  _sp: SPFI= getSP();
-    //const webData = await _sp.web();
-    getItemsBanner();
+  async function loadStartupItems() {    
+    getItemsBanner().catch(console.error);
   }
   useEffect(() => {
     loadStartupItems().catch(console.error);
@@ -82,7 +79,7 @@ export const SwipperSlider = (): JSX.Element => {
           onSlideChange={() => console.log('slide change')}
           onSwiper={(swiper) => console.log(swiper)}
         >
-          {itemsBanner.map((banner: any) => {
+          {itemsBanner.map((banner: any) => { // eslint-disable-line @typescript-eslint/no-explicit-any
             return (
               <>
                 <SwiperSlide><img src={banner.FileRef} className="img-fluid" /></SwiperSlide>

@@ -1,5 +1,6 @@
 export interface ISliderWpProps {
-  description: string;
+  componentName: string;
+  listName:string;
   isDarkTheme: boolean;
   environmentMessage: string;
   hasTeamsContext: boolean;

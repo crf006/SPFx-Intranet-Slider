@@ -22,7 +22,8 @@
     "description": { "default": "SliderWP description" },
     "officeFabricIconFontName": "Page",
     "properties": {
-      "description": "SliderWP"
+      "componentName": "",
+      "listName":""
     }
   }]
 }

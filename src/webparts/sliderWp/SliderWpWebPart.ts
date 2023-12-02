@@ -3,7 +3,8 @@ import * as ReactDom from 'react-dom';
 import { Version } from '@microsoft/sp-core-library';
 import {
   IPropertyPaneConfiguration,
-  PropertyPaneTextField
+  PropertyPaneDropdown
+    
 } from '@microsoft/sp-property-pane';
 import { BaseClientSideWebPart } from '@microsoft/sp-webpart-base';
 import { IReadonlyTheme } from '@microsoft/sp-component-base';
@@ -15,19 +16,21 @@ import * as jQuery from 'jquery';
 import { getSP } from './pnpjsConfig';
 
 export interface ISliderWpWebPartProps {
-  description: string;
+  componentName: string;
+  listName:string;
 }
 
 export default class SliderWpWebPart extends BaseClientSideWebPart<ISliderWpWebPartProps> {
-
+  
   private _isDarkTheme: boolean = false;
   private _environmentMessage: string = '';
- 
+    
   public render(): void {
     const element: React.ReactElement<ISliderWpProps> = React.createElement(
       SliderWp,
       {
-        description: this.properties.description,
+        componentName: this.properties.componentName,
+        listName: this.properties.listName,
         isDarkTheme: this._isDarkTheme,
         environmentMessage: this._environmentMessage,
         hasTeamsContext: !!this.context.sdks.microsoftTeams,
@@ -113,14 +116,26 @@ export default class SliderWpWebPart extends BaseClientSideWebPart<ISliderWpWebP
       pages: [
         {
           header: {
-            description: strings.PropertyPaneDescription
+            description: "Esta aplicación permite utilizar un Slider o un Carrousel de imágenes"
           },
           groups: [
             {
-              groupName: strings.BasicGroupName,
+              groupName: "Propiedades",
               groupFields: [
-                PropertyPaneTextField('description', {
-                  label: strings.DescriptionFieldLabel
+                PropertyPaneDropdown('componentName', { 
+                  label: 'Seleccione un componente:', 
+                  disabled: false, 
+                  options: [ 
+                    { key: 'Slider', text: 'Slider' }, 
+                    { key: 'Carrousel', text: 'Carrousel' }                    
+                  ] 
+                }),
+                PropertyPaneDropdown('listName', { 
+                  label: 'Seleccione una Lista:', 
+                  disabled: true, 
+                  options: [ 
+                    { key: '', text: '' }                                   
+                  ] 
                 })
               ]
             }

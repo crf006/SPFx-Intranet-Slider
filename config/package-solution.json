@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
   "solution": {
-    "name": "slider-wp-client-side-solution",
+    "name": "Slider",
     "id": "0a4c106f-c114-4394-be21-1a757a22bc9d",
     "version": "1.0.0.0",
     "includeClientSideAssets": true,
