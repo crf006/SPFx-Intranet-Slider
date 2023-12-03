@@ -23,7 +23,9 @@
     "officeFabricIconFontName": "Page",
     "properties": {
       "componentName": "",
-      "listName":""
+      "legendCarousel":"",
+      "carouselTitle":"",
+      "carouselDescription":""
     }
   }]
 }

@@ -3,7 +3,10 @@ import * as ReactDom from 'react-dom';
 import { Version } from '@microsoft/sp-core-library';
 import {
   IPropertyPaneConfiguration,
-  PropertyPaneDropdown
+  PropertyPaneCheckbox,
+  PropertyPaneDropdown,
+  PropertyPaneLabel,
+  PropertyPaneTextField
     
 } from '@microsoft/sp-property-pane';
 import { BaseClientSideWebPart } from '@microsoft/sp-webpart-base';
@@ -17,7 +20,9 @@ import { getSP } from './pnpjsConfig';
 
 export interface ISliderWpWebPartProps {
   componentName: string;
-  listName:string;
+  legendCarousel:string;
+  carouselTitle:string;
+  carouselDescription:string;
 }
 
 export default class SliderWpWebPart extends BaseClientSideWebPart<ISliderWpWebPartProps> {
@@ -30,7 +35,9 @@ export default class SliderWpWebPart extends BaseClientSideWebPart<ISliderWpWebP
       SliderWp,
       {
         componentName: this.properties.componentName,
-        listName: this.properties.listName,
+        legendCarousel:this.properties.legendCarousel,
+        carouselTitle: this.properties.carouselTitle,
+        carouselDescription:this.properties.carouselDescription,
         isDarkTheme: this._isDarkTheme,
         environmentMessage: this._environmentMessage,
         hasTeamsContext: !!this.context.sdks.microsoftTeams,
@@ -39,15 +46,8 @@ export default class SliderWpWebPart extends BaseClientSideWebPart<ISliderWpWebP
     );
 
     ReactDom.render(element, this.domElement);
-  }
-  private changeHeaderPage() : void
-  {
-    console.log("Hi");
-    const headerBlock=document.querySelector(".headerRow-102");
-    if(headerBlock) headerBlock.innerHTML='';
-  }
-  protected onInit(): Promise<void> {
-    this.changeHeaderPage();
+  }  
+  protected onInit(): Promise<void> {    
     return this._getEnvironmentMessage().then(message => {
       this._environmentMessage = message;
       getSP(this.context);
@@ -112,6 +112,16 @@ export default class SliderWpWebPart extends BaseClientSideWebPart<ISliderWpWebP
   }
 
   protected getPropertyPaneConfiguration(): IPropertyPaneConfiguration {
+    let optionLabel:any;
+    if(this.properties.componentName==='Carousel'){
+      optionLabel=PropertyPaneLabel('labelField', {
+        text: "Opciones Carousel: "        
+      })
+    }else{
+      optionLabel=PropertyPaneLabel('labelField', {
+        text: ""        
+      })
+    }
     return {
       pages: [
         {
@@ -127,16 +137,24 @@ export default class SliderWpWebPart extends BaseClientSideWebPart<ISliderWpWebP
                   disabled: false, 
                   options: [ 
                     { key: 'Slider', text: 'Slider' }, 
-                    { key: 'Carrousel', text: 'Carrousel' }                    
+                    { key: 'Carousel', text: 'Carousel' }                    
                   ] 
                 }),
-                PropertyPaneDropdown('listName', { 
-                  label: 'Seleccione una Lista:', 
-                  disabled: true, 
-                  options: [ 
-                    { key: '', text: '' }                                   
-                  ] 
-                })
+                optionLabel,
+                PropertyPaneTextField('legendCarousel', {
+                  label: "Texto componente: ",
+                  disabled:this.properties.componentName==='Carousel' ? false : true
+                }),
+                PropertyPaneCheckbox('carouselTitle',{  
+                  checked:false,  
+                  disabled:this.properties.componentName==='Carousel' ? false : true,  
+                  text: 'Mostrar título'  
+                }),  
+                PropertyPaneCheckbox('carouselDescription',{  
+                  checked:false,  
+                  disabled:this.properties.componentName==='Carousel' ? false : true,  
+                  text: 'Mostrar descripción' 
+                })  
               ]
             }
           ]
