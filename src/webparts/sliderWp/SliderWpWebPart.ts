@@ -112,7 +112,7 @@ export default class SliderWpWebPart extends BaseClientSideWebPart<ISliderWpWebP
   }
 
   protected getPropertyPaneConfiguration(): IPropertyPaneConfiguration {
-    let optionLabel:any;
+    let optionLabel:any; // eslint-disable-line @typescript-eslint/no-explicit-any
     if(this.properties.componentName==='Carousel'){
       optionLabel=PropertyPaneLabel('labelField', {
         text: "Opciones Carousel: "        

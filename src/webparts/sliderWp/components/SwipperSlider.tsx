@@ -76,7 +76,7 @@ export const SwipperSlider = (): JSX.Element => {
           pagination={{
             clickable: true,
           }}
-          onSlideChange={() => console.log('slide change')}
+          onSlideChange={() => console.log('')}
           onSwiper={(swiper) => console.log(swiper)}
         >
           {itemsBanner.map((banner: any) => { // eslint-disable-line @typescript-eslint/no-explicit-any

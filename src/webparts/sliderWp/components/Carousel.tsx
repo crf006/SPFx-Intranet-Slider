@@ -47,11 +47,11 @@ export default function Carousel({LegendCarousel,TitleVisible,DescriptionVisible
       return dataResult;
     }
   };
-  const getItemsCarousel = async (): Promise<any> => {
+  const getItemsCarousel = async (): Promise<any> => { // eslint-disable-line @typescript-eslint/no-explicit-any
     const response = await getFieldsDataList("Id,Title,Imagen,Descripcion,Url", "Carousel", "");
-    const arrayResponse:any[]=[]; 
+    const arrayResponse:any[]=[];  // eslint-disable-line @typescript-eslint/no-explicit-any
     if (response.success) {
-      response.data.forEach((item:any)=> {
+      response.data.forEach((item:any)=> { // eslint-disable-line @typescript-eslint/no-explicit-any
         const objResponse:ItemsCarousel={
           Id: 0,
           Title: '',
@@ -59,7 +59,7 @@ export default function Carousel({LegendCarousel,TitleVisible,DescriptionVisible
           Image: '',
           Description: ''
         };    
-        let imageUrl=JSON.parse(item.Imagen);
+        const imageUrl=JSON.parse(item.Imagen); 
         objResponse.Id=item.Id;
         objResponse.Title=item.Title;
         objResponse.Image=imageUrl.serverRelativeUrl;
@@ -69,11 +69,11 @@ export default function Carousel({LegendCarousel,TitleVisible,DescriptionVisible
       setItemsCarousel(arrayResponse);      
     }
   };
-  const loadStartupComponents = async (): Promise<void> => {
+  const loadStartupComponents = async ():Promise<void> => {
     await getItemsCarousel();
   };
   useEffect(() => {
-    loadStartupComponents();
+    loadStartupComponents(); 
   }, []);
   
   const settings = {
@@ -103,12 +103,10 @@ export default function Carousel({LegendCarousel,TitleVisible,DescriptionVisible
       }
     ]
   };
-  let cssURL = "https://fonts.googleapis.com/css?family=Roboto";
+  const cssURL = "https://fonts.googleapis.com/css?family=Roboto";
   SPComponentLoader.loadCss(cssURL);
   return (
-    <div className='carouselAMVA'>
-      Title: {TitleVisible}
-      Description: {DescriptionVisible}
+    <div className='carouselAMVA'>      
       <div className="content">
         <h2 className="header">{LegendCarousel}</h2>
         <div className="container">
