@@ -137,7 +137,8 @@ export default class SliderWpWebPart extends BaseClientSideWebPart<ISliderWpWebP
                   disabled: false, 
                   options: [ 
                     { key: 'Slider', text: 'Slider' }, 
-                    { key: 'Carousel', text: 'Carousel' }                    
+                    { key: 'Carousel', text: 'Carousel' },                    
+                    { key: 'RedesSociales', text: 'Redes Sociales' }                    
                   ] 
                 }),
                 optionLabel,
