@@ -1,10 +1,11 @@
-# slider-wp
+# SPFx Intranet Slider
 
 ## Summary
 
-Short summary on functionality and used technologies.
+SPFx Intranet Slider is a SharePoint Framework (SPFx) web part designed to display visual banners and dynamic content within SharePoint intranet pages.
 
-[picture of the solution in action, if possible]
+Developed using SharePoint Framework 1.17.4, the solution aims to provide an engaging visual experience for presenting information within corporate intranets.
+
 
 ## Used SharePoint Framework Version
 
@@ -13,19 +14,22 @@ Short summary on functionality and used technologies.
 ## Applies to
 
 - [SharePoint Framework](https://aka.ms/spfx)
-- [Microsoft 365 tenant](https://docs.microsoft.com/en-us/sharepoint/dev/spfx/set-up-your-developer-tenant)
+- [Microsoft 365 tenant](https://learn.microsoft.com/en-us/sharepoint/dev/spfx/set-up-your-developer-tenant)
 
-> Get your own free development tenant by subscribing to [Microsoft 365 developer program](http://aka.ms/o365devprogram)
+> Get your own free development tenant by subscribing to the [Microsoft 365 Developer Program](https://developer.microsoft.com/en-us/microsoft-365/dev-program).
 
 ## Prerequisites
 
-> Any special pre-requisites?
+- SharePoint Online development tenant.
+- Node.js version compatible with SharePoint Framework 1.17.4.
+- SharePoint Framework development environment.
+- Gulp CLI.
 
 ## Solution
 
-| Solution    | Author(s)                                               |
-| ----------- | ------------------------------------------------------- |
-| folder name | Author details (name, company, twitter alias with link) |
+| Solution | Author(s) |
+| -------- | --------- |
+| SPFx Intranet Slider | Christian Ruales Fierro |
 
 ## Version history
 
@@ -52,22 +56,22 @@ Short summary on functionality and used technologies.
 
 ## Features
 
-Description of the extension that expands upon high-level summary above.
+SPFx Intranet Slider is designed to enhance SharePoint intranet pages through visual banner presentations and content navigation.
 
 This extension illustrates the following concepts:
 
-- topic 1
-- topic 2
-- topic 3
+- SharePoint Framework (SPFx) web part development.
+- Integration of custom visual components into SharePoint pages.
+- Banner presentation within corporate intranet environments.
 
-> Notice that better pictures and documentation will increase the sample usage and the value you are providing for others. Thanks for your submissions advance.
+> Notice that better pictures and documentation will increase the sample usage and the value you are providing for others. Thanks for your submissions in advance.
 
-> Share your web part with others through Microsoft 365 Patterns and Practices program to get visibility and exposure. More details on the community, open-source projects and other activities from http://aka.ms/m365pnp.
+> Share your web part with others through the Microsoft 365 Patterns and Practices program to get visibility and exposure. More details on the community, open-source projects and other activities from [Microsoft 365 Patterns and Practices](https://aka.ms/m365pnp).
 
 ## References
 
-- [Getting started with SharePoint Framework](https://docs.microsoft.com/en-us/sharepoint/dev/spfx/set-up-your-developer-tenant)
-- [Building for Microsoft teams](https://docs.microsoft.com/en-us/sharepoint/dev/spfx/build-for-teams-overview)
-- [Use Microsoft Graph in your solution](https://docs.microsoft.com/en-us/sharepoint/dev/spfx/web-parts/get-started/using-microsoft-graph-apis)
-- [Publish SharePoint Framework applications to the Marketplace](https://docs.microsoft.com/en-us/sharepoint/dev/spfx/publish-to-marketplace-overview)
-- [Microsoft 365 Patterns and Practices](https://aka.ms/m365pnp) - Guidance, tooling, samples and open-source controls for your Microsoft 365 development
+- [Getting started with SharePoint Framework](https://learn.microsoft.com/en-us/sharepoint/dev/spfx/set-up-your-developer-tenant)
+- [Building for Microsoft Teams](https://learn.microsoft.com/en-us/sharepoint/dev/spfx/build-for-teams-overview)
+- [Use Microsoft Graph in your solution](https://learn.microsoft.com/en-us/sharepoint/dev/spfx/web-parts/get-started/using-microsoft-graph-apis)
+- [Publish SharePoint Framework applications to the Marketplace](https://learn.microsoft.com/en-us/sharepoint/dev/spfx/publish-to-marketplace-overview)
+-
